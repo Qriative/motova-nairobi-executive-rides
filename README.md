@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Motova Nairobi Executive Rides
+
+lets design motova africa website, emphasising on executive travel chauffeur services, make it feel premium and luxurious
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://motova-nairobi-executive-rides.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/40f26d5e-4b06-4e87-bee0-d853c70c3d3d).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
