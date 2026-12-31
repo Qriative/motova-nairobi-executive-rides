@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock3,
+  MessageCircle,
   Plane,
   ShieldCheck,
   Sparkles,
@@ -11,8 +12,9 @@ import {
 
 import heroImage from "@/assets/motova-nairobi-hero.jpg.asset.json";
 
-const whatsappUrl =
-  "https://wa.me/254768893142?text=Hello%20Motova%2C%20I%27d%20like%20to%20plan%20a%20journey.";
+const whatsappUrl = "https://wa.me/254768893142";
+const emailLink = (subject: string) =>
+  `mailto:info@motova.africa?subject=${encodeURIComponent(subject)}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -83,7 +85,7 @@ function Index() {
             <a className="nav-link" href="#approach">Our approach</a>
             <a className="nav-link" href="#contact">Contact</a>
           </nav>
-          <a className="header-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+          <a className="header-cta" href={emailLink("Plan your journey with Motova")}>
             <span>Plan a journey</span>
             <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.7} />
           </a>
@@ -107,7 +109,7 @@ function Index() {
               privacy matter.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
-              <a className="button-light" href={whatsappUrl} target="_blank" rel="noreferrer">
+              <a className="button-light" href={emailLink("Plan your journey with Motova")}>
                 <span>Plan your journey</span>
                 <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.7} />
               </a>
@@ -160,7 +162,7 @@ function Index() {
               written quote — from the first conversation to the final
               destination.
             </p>
-            <a className="text-link-dark mt-6 inline-flex" href={whatsappUrl} target="_blank" rel="noreferrer">
+            <a className="text-link-dark mt-6 inline-flex" href={emailLink("Enquiry for Motova")}>
               Talk to our team <ArrowRight aria-hidden="true" size={15} />
             </a>
           </div>
@@ -177,7 +179,7 @@ function Index() {
               </p>
               <h2 className="section-title mt-5">A service for every arrival.</h2>
             </div>
-            <a className="text-link-dark" href={whatsappUrl} target="_blank" rel="noreferrer">
+            <a className="text-link-dark" href={emailLink("Enquiry about chauffeur services")}>
               Find your service <ArrowUpRight aria-hidden="true" size={15} />
             </a>
           </div>
@@ -194,7 +196,7 @@ function Index() {
                 Nairobi transfers from JKIA and Wilson Airport, with flight
                 tracking and a chauffeur in position ahead of your scheduled time.
               </p>
-              <a className="card-link" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Enquire about airport transfers">
+              <a className="card-link" href={emailLink("Airport transfer enquiry")} aria-label="Enquire about airport transfers">
                 Enquire about airport transfers <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             </article>
@@ -210,7 +212,7 @@ function Index() {
                 Point-to-point transfers, a chauffeur by the hour or a dedicated
                 car and chauffeur for the day — planned around your schedule.
               </p>
-              <a className="card-link" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Enquire about executive travel">
+              <a className="card-link" href={emailLink("Executive travel enquiry")} aria-label="Enquire about executive travel">
                 Enquire about executive travel <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             </article>
@@ -226,7 +228,7 @@ function Index() {
                 Corporate travel support with authorised bookers, one itemised
                 monthly invoice and a named account manager.
               </p>
-              <a className="card-link" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Enquire about corporate travel">
+              <a className="card-link" href={emailLink("Corporate travel enquiry")} aria-label="Enquire about corporate travel">
                 Enquire about corporate travel <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             </article>
@@ -278,17 +280,23 @@ function Index() {
           <div className="max-w-[660px]">
             <p className="eyebrow eyebrow-dark">
               <span className="eyebrow-rule" />
-              Begin with a conversation
+              Contact us
             </p>
-            <h2 className="section-title mt-6">Where will we take you?</h2>
+            <h2 className="section-title mt-6">Plan your journey.</h2>
             <p className="contact-copy mt-4">
-              Tell our team where you need to be. We’ll plan the journey with you.
+              Tell our team where you need to be. We’ll plan the journey with you by email.
             </p>
           </div>
-          <a className="button-dark shrink-0" href={whatsappUrl} target="_blank" rel="noreferrer">
-            <span>Message Motova on WhatsApp</span>
-            <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.7} />
-          </a>
+          <div className="contact-actions shrink-0">
+            <a className="button-dark" href={emailLink("Plan your journey with Motova")}>
+              <span>Email Motova</span>
+              <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.7} />
+            </a>
+            <a className="contact-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
+              <MessageCircle aria-hidden="true" size={14} strokeWidth={1.7} />
+              Prefer WhatsApp? Message us
+            </a>
+          </div>
         </div>
         <p className="request-note mx-auto max-w-[1240px]">
           A journey request is not a confirmed booking. Our team will share a quote for your review.
