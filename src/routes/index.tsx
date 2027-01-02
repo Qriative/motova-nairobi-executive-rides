@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowDown,
   ArrowRight,
@@ -9,7 +10,9 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { useState, type FormEvent } from "react";
 
+import { submitContactRequest } from "@/lib/contact.functions";
 import heroImage from "@/assets/motova-nairobi-hero.jpg.asset.json";
 
 const whatsappUrl = "https://wa.me/254768893142";
@@ -65,6 +68,50 @@ function BrandMark({ light = false }: { light?: boolean }) {
 }
 
 function Index() {
+  const submitContact = useServerFn(submitContactRequest);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formMessage, setFormMessage] = useState<{
+    kind: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setIsSubmitting(true);
+    setFormMessage(null);
+
+    try {
+      const result = await submitContact({
+        data: {
+          fullName: String(formData.get("fullName") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          service: String(formData.get("service") ?? ""),
+          message: String(formData.get("message") ?? ""),
+          website: String(formData.get("website") ?? ""),
+        },
+      });
+
+      if (result.ok) {
+        form.reset();
+        setFormMessage({ kind: "success", text: "Thank you. Your enquiry has been received." });
+      } else {
+        setFormMessage({
+          kind: "error",
+          text: "We couldn’t send your enquiry just now. Please try WhatsApp instead.",
+        });
+      }
+    } catch {
+      setFormMessage({
+        kind: "error",
+        text: "We couldn’t send your enquiry just now. Please try WhatsApp instead.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <main className="motova-site overflow-hidden bg-background text-foreground">
       <section id="top" className="hero-section relative isolate min-h-[min(900px,100svh)]">
@@ -276,7 +323,7 @@ function Index() {
       </section>
 
       <section id="contact" className="contact-section page-gutter">
-        <div className="contact-card mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-9 md:flex-row md:items-end">
+        <div className="contact-card mx-auto grid max-w-[1240px] gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <div className="max-w-[660px]">
             <p className="eyebrow eyebrow-dark">
               <span className="eyebrow-rule" />
@@ -284,17 +331,88 @@ function Index() {
             </p>
             <h2 className="section-title mt-6">Plan your journey.</h2>
             <p className="contact-copy mt-4">
-              Tell our team where you need to be. We’ll plan the journey with you by email.
+              Tell our team where you need to be. We’ll plan the journey with you.
             </p>
           </div>
-          <div className="contact-actions shrink-0">
-            <a className="button-dark" href={emailLink("Plan your journey with Motova")}>
-              <span>Email Motova</span>
-              <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.7} />
-            </a>
-            <a className="contact-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
-              <MessageCircle aria-hidden="true" size={14} strokeWidth={1.7} />
-              Prefer WhatsApp? Message us
+          <div>
+            <form className="contact-form" onSubmit={handleContactSubmit}>
+              <div className="form-field-grid">
+                <div className="form-field">
+                  <label htmlFor="contact-name">Your name</label>
+                  <input
+                    id="contact-name"
+                    name="fullName"
+                    autoComplete="name"
+                    maxLength={120}
+                    required
+                    disabled={isSubmitting}
+                    className="contact-input"
+                  />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="contact-email">Email address</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    maxLength={255}
+                    required
+                    disabled={isSubmitting}
+                    className="contact-input"
+                  />
+                </div>
+              </div>
+              <div className="form-field">
+                <label htmlFor="contact-service">What can we help with?</label>
+                <input
+                  id="contact-service"
+                  name="service"
+                  maxLength={120}
+                  placeholder="Airport transfer, executive travel, corporate travel…"
+                  required
+                  disabled={isSubmitting}
+                  className="contact-input"
+                />
+              </div>
+              <div className="form-field">
+                <label htmlFor="contact-message">Journey details</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  maxLength={2000}
+                  rows={4}
+                  placeholder="Share your dates, locations and anything else we should know."
+                  required
+                  disabled={isSubmitting}
+                  className="contact-input contact-textarea"
+                />
+              </div>
+              <div className="contact-honeypot" aria-hidden="true">
+                <label htmlFor="contact-website">Leave this field empty</label>
+                <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
+              <div className="form-submit-row">
+                <button className="button-dark" type="submit" disabled={isSubmitting}>
+                  <span>{isSubmitting ? "Sending…" : "Send your enquiry"}</span>
+                  <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.7} />
+                </button>
+                <a className="contact-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
+                  <MessageCircle aria-hidden="true" size={14} strokeWidth={1.7} />
+                  Prefer WhatsApp? Message us
+                </a>
+              </div>
+              {formMessage && (
+                <p
+                  aria-live="polite"
+                  className={`form-feedback ${formMessage.kind === "error" ? "form-feedback-error" : ""}`}
+                >
+                  {formMessage.text}
+                </p>
+              )}
+            </form>
+            <a className="contact-email-link" href={emailLink("Plan your journey with Motova")}>
+              Or email Motova directly at info@motova.africa
             </a>
           </div>
         </div>
